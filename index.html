@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Trivia Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="marvel-logo">
+            <h1 class="logo-text">MARVEL</h1>
+            <p class="logo-subtitle">TRIVIA QUIZ</p>
+        </div>
+        <div class="start-content">
+            <div class="hero-section">
+                <i class="fas fa-mask hero-icon"></i>
+                <p class="hero-text">Test your knowledge of the Marvel Universe!</p>
+            </div>
+            <button id="startQuizBtn" class="btn btn-primary pulse">
+                <i class="fas fa-play"></i>
+                Start Quiz
+            </button>
+        </div>
+        <div class="background-animation">
+            <div class="floating-icon" style="--delay: 0s"><i class="fas fa-bolt"></i></div>
+            <div class="floating-icon" style="--delay: 1s"><i class="fas fa-shield-alt"></i></div>
+            <div class="floating-icon" style="--delay: 2s"><i class="fas fa-fist-raised"></i></div>
+            <div class="floating-icon" style="--delay: 3s"><i class="fas fa-mask"></i></div>
+        </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="setupScreen" class="screen">
+        <div class="setup-container">
+            <h2 class="screen-title">Setup Your Quiz</h2>
+            
+            <div class="setup-section">
+                <h3 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Difficulty Level
+                </h3>
+                <div class="difficulty-buttons">
+                    <button class="btn btn-difficulty active" data-difficulty="easy">
+                        <i class="fas fa-user"></i>
+                        <span>Easy</span>
+                        <small>Basic Marvel knowledge</small>
+                    </button>
+                    <button class="btn btn-difficulty" data-difficulty="normal">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Normal</span>
+                        <small>Moderate challenge</small>
+                    </button>
+                    <button class="btn btn-difficulty" data-difficulty="hard">
+                        <i class="fas fa-user-ninja"></i>
+                        <span>Hard</span>
+                        <small>Expert level</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h3 class="section-title">
+                    <i class="fas fa-list-ol"></i>
+                    Number of Questions
+                </h3>
+                <div class="question-count-buttons">
+                    <button class="btn btn-count active" data-count="5">5 Questions</button>
+                    <button class="btn btn-count" data-count="10">10 Questions</button>
+                    <button class="btn btn-count" data-count="15">15 Questions</button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h3 class="section-title">
+                    <i class="fas fa-clock"></i>
+                    Timer Option
+                </h3>
+                <div class="timer-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="timerToggle" checked>
+                        <span class="slider"></span>
+                        <span class="toggle-label">Enable Timer (30s per question)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setup-actions">
+                <button id="backToStartBtn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+                <button id="beginQuizBtn" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Begin Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <div class="quiz-header">
+            <div class="quiz-progress">
+                <div class="progress-info">
+                    <span id="questionNumber">1</span> of <span id="totalQuestions">10</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+            <div class="quiz-stats">
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span id="currentScore">0</span>
+                </div>
+                <div class="stat" id="timerDisplay" style="display: none;">
+                    <i class="fas fa-clock"></i>
+                    <span id="timeRemaining">30</span>s
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-content">
+            <div class="question-container">
+                <h2 id="questionText" class="question-text"></h2>
+                <div id="questionImage" class="question-image" style="display: none;">
+                    <i class="fas fa-image"></i>
+                </div>
+            </div>
+
+            <div id="answersContainer" class="answers-container">
+                <!-- Answer buttons will be dynamically generated -->
+            </div>
+
+            <div id="feedbackContainer" class="feedback-container" style="display: none;">
+                <div id="feedbackMessage" class="feedback-message"></div>
+                <div id="feedbackExplanation" class="feedback-explanation"></div>
+                <button id="nextQuestionBtn" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                    Next Question
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="results-container">
+            <div class="results-header">
+                <div id="resultsIcon" class="results-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 id="resultsTitle" class="results-title">Quiz Complete!</h2>
+            </div>
+
+            <div class="results-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="finalScore">0</div>
+                        <div class="stat-label">Final Score</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon correct">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon incorrect">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="incorrectAnswers">0</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="accuracyPercentage">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="performanceMessage" class="performance-message"></div>
+
+            <div class="results-actions">
+                <button id="playAgainBtn" class="btn btn-primary">
+                    <i class="fas fa-redo"></i>
+                    Play Again
+                </button>
+                <button id="newGameBtn" class="btn btn-secondary">
+                    <i class="fas fa-home"></i>
+                    New Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen loading-screen" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-mask"></i>
+            </div>
+            <h3>Preparing Your Quiz...</h3>
+            <p>Assembling Marvel questions</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
